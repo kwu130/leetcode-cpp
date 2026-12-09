@@ -32,6 +32,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Add compatibility header for macOS
+        if: runner.os == 'macOS'
+        run: echo "CPLUS_INCLUDE_PATH=$GITHUB_WORKSPACE/.github/ci/include${CPLUS_INCLUDE_PATH:+:$CPLUS_INCLUDE_PATH}" >> "$GITHUB_ENV"
+
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
 
